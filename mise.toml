@@ -10,8 +10,18 @@
 idiomatic_version_file_enable_tools = ["go"]
 
 [tools]
-# Keep packer-sdc in sync with `github.com/hashicorp/packer-plugin-sdk` in go.mod.
+# packer-sdc ships with the HashiCorp-maintained packer-plugin-sdk, so it is
+# in scope of the HashiCorp CI compromise (HCSEC-2026-64, 2026-12-05 UTC).
+#
+# v0.6.13 was released on 2026-10-22 UTC, before the incident.
+# Do not bump until HashiCorp completes its credential rotation; when you
+# must, verify the release was published before 2026-12-05 UTC.
+# https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
+#
+# Keep in sync with `github.com/hashicorp/packer-plugin-sdk` in go.mod.
 "go:github.com/hashicorp/packer-plugin-sdk/cmd/packer-sdc" = "v0.6.13"
+
+# The tools below are not related to HashiCorp.
 "go:github.com/rinchsan/gosimports/cmd/gosimports" = "v0.3.8"
 "go:golang.org/x/tools/cmd/stringer" = "v0.53.0"
 "go:github.com/client9/misspell/cmd/misspell" = "v0.3.4"
