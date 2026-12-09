@@ -9,6 +9,9 @@
 # so there is a single source of truth for the Go version.
 idiomatic_version_file_enable_tools = ["go"]
 
+# Keep mise.lock (pinned versions + artifact checksums) up to date.
+lockfile = true
+
 [tools]
 # packer-sdc ships with the HashiCorp-maintained packer-plugin-sdk, so it is
 # in scope of the HashiCorp CI compromise (HCSEC-2026-64, 2026-12-05 UTC).
