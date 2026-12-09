@@ -21,7 +21,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Setup tools
-        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2 (2025-07-27, before HCSEC-2026-64)
+        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
 
       - name: make lint-text
         run:  |
@@ -42,7 +42,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Setup tools
-        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2 (2025-07-27, before HCSEC-2026-64)
+        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
 
       - name: make lint-go
         run:  |
@@ -67,7 +67,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Setup tools
-        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2 (2025-07-27, before HCSEC-2026-64)
+        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
 
       - name: make test
         run: |
