@@ -1,0 +1,21 @@
+# Development tools managed by mise.
+# All tool versions are pinned to mitigate supply-chain risks
+# (HCSEC-2026-64: HashiCorp CI compromise on 2026-12-05 UTC).
+# Go tools are built via `go install`; their checksums are verified
+# against sum.golang.org automatically.
+
+[settings]
+# Select the Go version from the `go` directive in go.mod,
+# so there is a single source of truth for the Go version.
+idiomatic_version_file_enable_tools = ["go"]
+
+[tools]
+# Keep packer-sdc in sync with `github.com/hashicorp/packer-plugin-sdk` in go.mod.
+"go:github.com/hashicorp/packer-plugin-sdk/cmd/packer-sdc" = "v0.6.13"
+"go:github.com/rinchsan/gosimports/cmd/gosimports" = "v0.3.8"
+"go:golang.org/x/tools/cmd/stringer" = "v0.53.0"
+"go:github.com/client9/misspell/cmd/misspell" = "v0.3.4"
+"go:github.com/google/go-licenses" = "v1.0.0"
+
+actionlint = "1.7.12"
+golangci-lint = "2.13.1"
