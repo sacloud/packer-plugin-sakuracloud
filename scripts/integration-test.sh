@@ -33,7 +33,7 @@ if [[ -n "$before" ]] && [[ "$before" != "[]" ]]; then
 fi
 
 echo "==> Step 2: Build and install plugin"
-run make tools
+run mise install
 run make
 run make install-plugin
 

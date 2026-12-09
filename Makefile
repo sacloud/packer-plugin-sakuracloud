@@ -7,10 +7,6 @@ include includes/go/single.mk
 
 default: fmt generate go-licenses-check goimports lint test
 
-.PHONY: tools
-tools:
-	mise install
-
 generate:
 	go generate ./...
 
