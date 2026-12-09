@@ -18,14 +18,10 @@ MAINTAINER Usacloud Authors <sacloud.users@gmail.com>
 RUN set -x
 RUN apt update && apt install -y zip
 
-# Install mise (pinned version) for managing dev tools (see mise.toml)
-RUN curl -fsSL https://mise.run | MISE_VERSION=v2026.12.5 sh
-ENV PATH="/root/.local/bin:${PATH}"
-
 ADD . /go/src/github.com/sacloud/packer-plugin-sakuracloud
 
 WORKDIR /go/src/github.com/sacloud/packer-plugin-sakuracloud
-RUN make tools build
+RUN make build
 # ======
 
 FROM hashicorp/packer:light
