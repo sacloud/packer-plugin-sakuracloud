@@ -1,0 +1,45 @@
+# Development tools managed by mise.
+# All tool versions are pinned to mitigate supply-chain risks
+# (HCSEC-2026-64: HashiCorp CI compromise on 2026-12-05 UTC).
+# Go tools are built via `go install`; their checksums are verified
+# against sum.golang.org automatically.
+
+[settings]
+# Select the Go version from the `go` directive in go.mod,
+# so there is a single source of truth for the Go version.
+idiomatic_version_file_enable_tools = ["go"]
+
+# Keep mise.lock (pinned versions + artifact checksums) up to date.
+lockfile = true
+
+[tools]
+# packer-sdc ships with the HashiCorp-maintained packer-plugin-sdk, so it is
+# in scope of the HashiCorp CI compromise (HCSEC-2026-64, 2026-12-05 UTC).
+#
+# v0.6.13 was released on 2026-10-22 UTC, before the incident.
+# Do not bump until HashiCorp completes its credential rotation; when you
+# must, verify the release was published before 2026-12-05 UTC.
+# https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
+#
+# Keep in sync with `github.com/hashicorp/packer-plugin-sdk` in go.mod.
+"go:github.com/hashicorp/packer-plugin-sdk/cmd/packer-sdc" = "v0.6.13"
+
+# packer itself is a HashiCorp product, so it is also in scope of
+# HCSEC-2026-64 (2026-12-05 UTC). Used by integration tests and
+# `make install-plugin`.
+#
+# v1.16.3 was released on 2026-11-25 UTC, before the incident. It is the
+# same version as the digest-pinned image in Dockerfile (PR #361).
+# Do not bump until HashiCorp completes its credential rotation; when you
+# must, verify the release was published before 2026-12-05 UTC.
+# https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
+packer = "1.16.3"
+
+# The tools below are not related to HashiCorp.
+"go:github.com/rinchsan/gosimports/cmd/gosimports" = "v0.3.8"
+"go:golang.org/x/tools/cmd/stringer" = "v0.53.0"
+"go:github.com/client9/misspell/cmd/misspell" = "v0.3.4"
+"go:github.com/google/go-licenses" = "v1.0.0"
+
+actionlint = "1.7.12"
+golangci-lint = "2.13.1"

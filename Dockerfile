@@ -21,7 +21,7 @@ RUN apt update && apt install -y zip
 ADD . /go/src/github.com/sacloud/packer-plugin-sakuracloud
 
 WORKDIR /go/src/github.com/sacloud/packer-plugin-sakuracloud
-RUN make tools build
+RUN make build
 # ======
 
 # Pin the base image to a content digest to mitigate supply-chain risks

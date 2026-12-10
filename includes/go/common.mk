@@ -14,12 +14,8 @@
 # limitations under the License.
 #
 
-AUTHOR                  ?= The sacloud/makefile Authors
-COPYRIGHT_YEAR          ?= 2023
-COPYRIGHT_FILES         ?= $$(find . -name "*.go" -print | grep -v "/vendor/")
 GO                      ?= go
-DEFAULT_GOALS           ?= fmt set-license go-licenses-check goimports lint test
-GOLANG_CI_LINT_VERSION  ?= v2.13.1
+DEFAULT_GOALS           ?= fmt go-licenses-check goimports lint test
 TEXTLINT_ACTION_VERSION ?= v0.0.3
 
 .DEFAULT_GOAL = default
@@ -33,16 +29,6 @@ test:
 testacc:
 	@echo "running 'go test' with TESTACC=1..."
 	PACKER_ACC=1 TESTACC=1 $(GO) test ./... $(TESTARGS) --tags=acctest -v -timeout=120m -parallel=8 ;
-
-.PHONY: dev-tools
-dev-tools:
-	$(GO) install github.com/rinchsan/gosimports/cmd/gosimports@latest
-	$(GO) install golang.org/x/tools/cmd/stringer@latest
-	$(GO) install github.com/sacloud/addlicense@latest
-	$(GO) install github.com/client9/misspell/cmd/misspell@latest
-	$(GO) install github.com/google/go-licenses@v1.0.0
-	$(GO) install github.com/rhysd/actionlint/cmd/actionlint@latest
-	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $$(go env GOPATH)/bin $(GOLANG_CI_LINT_VERSION)
 
 .PHONY: goimports
 goimports: fmt
@@ -76,10 +62,6 @@ lint-text:
 lint-action:
 	@echo "running rhysd/actionlint..."
 	@actionlint
-
-.PHONY: set-license
-set-license:
-	@addlicense -c "$(AUTHOR)" -y "$(COPYRIGHT_YEAR)" $(COPYRIGHT_FILES)
 
 .PHONY: go-licenses-check
 go-licenses-check:

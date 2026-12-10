@@ -31,6 +31,10 @@ jobs:
         go-version-file: 'go.mod'
       if: ${{ steps.tagpr.outputs.tag != ''}}
 
+    - name: Setup tools
+      uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
+      if: ${{ steps.tagpr.outputs.tag != ''}}
+
     - name: Describe plugin
       id: plugin_describe
       run: echo "api_version=$(go run . describe | jq -r '.api_version')" >> "$GITHUB_OUTPUT"
