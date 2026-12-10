@@ -24,7 +24,11 @@ WORKDIR /go/src/github.com/sacloud/packer-plugin-sakuracloud
 RUN make build
 # ======
 
-FROM hashicorp/packer:light
+# Pin the base image to a content digest to mitigate supply-chain risks
+# (HCSEC-2026-64: HashiCorp CI compromise on 2026-12-05 UTC).
+# This digest points to Packer v1.16.3, pushed to Docker Hub on 2026-11-25 UTC,
+# i.e. published before the incident.
+FROM hashicorp/packer:light@sha256:c121d98042d4a720a8028cf077aeb66f22cffaa2db26bcfaf17050ae39d859c0
 MAINTAINER Usacloud Authors <sacloud.users@gmail.com>
 
 COPY --from=builder /go/src/github.com/sacloud/packer-plugin-sakuracloud/packer-plugin-sakuracloud /bin/
