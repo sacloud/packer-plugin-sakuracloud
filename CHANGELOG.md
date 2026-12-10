@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.12.5](https://github.com/sacloud/packer-plugin-sakuracloud/compare/v0.12.4...v0.12.5) - 2026-12-10
+
+### 🚀 Changes
+- ci: pin hashicorp/packer base image to digest by @tokuhirom in https://github.com/sacloud/packer-plugin-sakuracloud/pull/361
+- makefile: migrate tool installation to mise by @tokuhirom in https://github.com/sacloud/packer-plugin-sakuracloud/pull/363
+### 📦 Dependency Updates
+- go: bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6 by @dependabot[bot] in https://github.com/sacloud/packer-plugin-sakuracloud/pull/362
+- go: bump github.com/sacloud/sacloud-sdk-go from 0.5.0 to 0.9.0 by @dependabot[bot] in https://github.com/sacloud/packer-plugin-sakuracloud/pull/359
+- go: bump golang.org/x/crypto from 0.59.0 to 0.60.0 by @dependabot[bot] in https://github.com/sacloud/packer-plugin-sakuracloud/pull/360
+- go: Bump go.opentelemetry.io/otel/trace from 1.45.0 to 1.47.0 by @dependabot[bot] in https://github.com/sacloud/packer-plugin-sakuracloud/pull/365
+- ci: bump actions/setup-go from 7.0.0 to 7.1.0 by @dependabot[bot] in https://github.com/sacloud/packer-plugin-sakuracloud/pull/355
+
 ## [v0.12.4](https://github.com/sacloud/packer-plugin-sakuracloud/compare/v0.12.3...v0.12.4) - 2026-11-10
 
 ### 📦 Dependency Updates
