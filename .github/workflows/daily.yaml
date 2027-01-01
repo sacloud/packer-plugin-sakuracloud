@@ -27,7 +27,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Setup tools
-        uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
 
       - name: make test
         run: |
